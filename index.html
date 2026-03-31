@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SONA · Get Started — Clear Money Moves</title>
+  <meta name="description" content="Start your financial advisory journey with SONA. Complete your onboarding to book a consultation.">
+
+  <!-- Fonts: Cabinet Grotesk (display) + General Sans (body) via Fontshare -->
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=general-sans@300,400,500,600,700&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230B2B40'/><path d='M16 8 L22 14 L16 20 L10 14 Z' fill='%23D4A853'/></svg>">
+
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#form-content" class="skip-link">Skip to form</a>
+
+  <div class="app-wrapper">
+    <!-- ========== HEADER ========== -->
+    <header class="app-header" role="banner">
+      <div class="header-left">
+        <!-- SONA Logo SVG — Abstract compass/north-star "S" mark -->
+        <svg class="logo-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-label="SONA logo" role="img">
+          <circle cx="18" cy="18" r="17" stroke="currentColor" stroke-width="1.5" opacity="0.15"/>
+          <path d="M18 4 L22 14 L18 12 L14 14 Z" fill="currentColor" opacity="0.9"/>
+          <path d="M18 32 L14 22 L18 24 L22 22 Z" fill="currentColor" opacity="0.5"/>
+          <path d="M4 18 L14 14 L12 18 L14 22 Z" fill="currentColor" opacity="0.6"/>
+          <path d="M32 18 L22 22 L24 18 L22 14 Z" fill="currentColor" opacity="0.7"/>
+          <circle cx="18" cy="18" r="3" fill="var(--color-accent)" />
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">SONA</span>
+          <span class="logo-tagline">CLEAR MONEY MOVES™</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== PROGRESS BAR ========== -->
+    <div class="progress-container" role="navigation" aria-label="Form progress">
+      <div class="progress-sections">
+        <div class="progress-section active" data-section="1">
+          <span class="progress-section-label">Your Details</span>
+          <div class="progress-section-bar"><div class="progress-section-fill"></div></div>
+        </div>
+        <div class="progress-section" data-section="2">
+          <span class="progress-section-label">Finances</span>
+          <div class="progress-section-bar"><div class="progress-section-fill"></div></div>
+        </div>
+        <div class="progress-section" data-section="3">
+          <span class="progress-section-label">KiwiSaver</span>
+          <div class="progress-section-bar"><div class="progress-section-fill"></div></div>
+        </div>
+        <div class="progress-section" data-section="4">
+          <span class="progress-section-label">Done</span>
+          <div class="progress-section-bar"><div class="progress-section-fill"></div></div>
+        </div>
+      </div>
+      <div class="progress-overall">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="overall-progress"></div>
+        </div>
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+    </div>
+
+    <!-- ========== FORM ========== -->
+    <main class="form-main" id="form-content" role="main">
+      <div class="form-container">
+        <form id="onboarding-form" novalidate>
+
+          <!-- ====== STEP 1: Personal Details ====== -->
+          <div class="step active" data-step="1" data-section="1">
+            <div class="step-header">
+              <div class="step-overline">Section 1 of 3 · Your Details</div>
+              <h2 class="step-title">Personal Details</h2>
+              <p class="step-description">Let's start with the basics. This helps us set up your advisory file.</p>
+            </div>
+            <div class="field-group">
+              <div class="field-row">
+                <div class="field">
+                  <label for="preferred_name">Preferred name <span class="required">*</span></label>
+                  <input type="text" id="preferred_name" name="preferred_name" required autocomplete="given-name" placeholder="e.g. Sam">
+                  <div class="error-message" id="preferred_name-error">Please enter your preferred name</div>
+                </div>
+                <div class="field">
+                  <label for="full_legal_name">Full legal name <span class="required">*</span></label>
+                  <input type="text" id="full_legal_name" name="full_legal_name" required autocomplete="name" placeholder="e.g. Samuel James Wilson">
+                  <div class="error-message" id="full_legal_name-error">Please enter your full legal name</div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="date_of_birth">Date of birth <span class="required">*</span></label>
+                  <input type="date" id="date_of_birth" name="date_of_birth" required placeholder="DD/MM/YYYY">
+                  <div class="error-message" id="date_of_birth-error">Please enter your date of birth</div>
+                </div>
+                <div class="field">
+                  <label for="mobile">Mobile number <span class="required">*</span></label>
+                  <input type="tel" id="mobile" name="mobile" required autocomplete="tel" placeholder="e.g. 021 123 4567">
+                  <div class="error-message" id="mobile-error">Please enter a valid NZ mobile number</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="e.g. sam@example.co.nz">
+                <div class="error-message" id="email-error">Please enter a valid email address</div>
+              </div>
+              <div class="field">
+                <label for="ird_number">IRD number <span class="optional-tag">(optional)</span></label>
+                <input type="text" id="ird_number" name="ird_number" placeholder="e.g. 12-345-678">
+                <span class="field-helper">We need this to process KiwiSaver changes</span>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <div></div>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 2: Address ====== -->
+          <div class="step" data-step="2" data-section="1">
+            <div class="step-header">
+              <div class="step-overline">Section 1 of 3 · Your Details</div>
+              <h2 class="step-title">Your Address</h2>
+              <p class="step-description">Where do you currently live?</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label for="street_address">Street address <span class="required">*</span></label>
+                <input type="text" id="street_address" name="street_address" required autocomplete="address-line1" placeholder="e.g. 42 Queens Drive">
+                <div class="error-message" id="street_address-error">Please enter your street address</div>
+              </div>
+              <div class="field">
+                <label for="address_line2">Address line 2 <span class="optional-tag">(optional)</span></label>
+                <input type="text" id="address_line2" name="address_line2" autocomplete="address-line2" placeholder="e.g. Unit 3">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="city">City / Town <span class="required">*</span></label>
+                  <input type="text" id="city" name="city" required autocomplete="address-level2" placeholder="e.g. Auckland">
+                  <div class="error-message" id="city-error">Please enter your city or town</div>
+                </div>
+                <div class="field">
+                  <label for="region">Region <span class="required">*</span></label>
+                  <select id="region" name="region" required>
+                    <option value="">Select region</option>
+                    <option value="Auckland">Auckland</option>
+                    <option value="Bay of Plenty">Bay of Plenty</option>
+                    <option value="Canterbury">Canterbury</option>
+                    <option value="Gisborne">Gisborne</option>
+                    <option value="Hawke's Bay">Hawke's Bay</option>
+                    <option value="Manawatū-Whanganui">Manawatū-Whanganui</option>
+                    <option value="Marlborough">Marlborough</option>
+                    <option value="Nelson">Nelson</option>
+                    <option value="Northland">Northland</option>
+                    <option value="Otago">Otago</option>
+                    <option value="Southland">Southland</option>
+                    <option value="Taranaki">Taranaki</option>
+                    <option value="Tasman">Tasman</option>
+                    <option value="Waikato">Waikato</option>
+                    <option value="Wellington">Wellington</option>
+                    <option value="West Coast">West Coast</option>
+                  </select>
+                  <div class="error-message" id="region-error">Please select your region</div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="postcode">Post code <span class="required">*</span></label>
+                  <input type="text" id="postcode" name="postcode" required autocomplete="postal-code" placeholder="e.g. 1010">
+                  <div class="error-message" id="postcode-error">Please enter your post code</div>
+                </div>
+                <div class="field">
+                  <label for="country">Country <span class="required">*</span></label>
+                  <input type="text" id="country" name="country" required value="New Zealand" autocomplete="country-name">
+                  <div class="error-message" id="country-error">Please enter your country</div>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 3: Personal Circumstances ====== -->
+          <div class="step" data-step="3" data-section="1">
+            <div class="step-header">
+              <div class="step-overline">Section 1 of 3 · Your Details</div>
+              <h2 class="step-title">Personal Circumstances</h2>
+              <p class="step-description">A few questions about your situation — this helps us tailor our advice.</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label for="relationship_status">Relationship status <span class="required">*</span></label>
+                <select id="relationship_status" name="relationship_status" required>
+                  <option value="">Select status</option>
+                  <option value="Single">Single</option>
+                  <option value="Married">Married</option>
+                  <option value="De facto/Living with partner">De facto / Living with partner</option>
+                  <option value="Widowed">Widowed</option>
+                  <option value="Divorced">Divorced</option>
+                  <option value="Separated">Separated</option>
+                </select>
+                <div class="error-message" id="relationship_status-error">Please select your relationship status</div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="dependents">Number of dependents <span class="required">*</span></label>
+                  <input type="number" id="dependents" name="dependents" required min="0" value="0">
+                  <div class="error-message" id="dependents-error">Please enter the number of dependents</div>
+                </div>
+                <div class="field conditional" id="dependents-ages-field" data-condition="dependents-gt-0">
+                  <label for="dependents_ages">Ages of dependents</label>
+                  <input type="text" id="dependents_ages" name="dependents_ages" placeholder="e.g. 3, 7, 12">
+                  <span class="field-helper">Separate ages with commas</span>
+                </div>
+              </div>
+              <div class="field">
+                <label>NZ citizen or permanent resident? <span class="required">*</span></label>
+                <div class="yesno-group" data-field="nz_citizen">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="nz_citizen" name="nz_citizen" required>
+                <div class="error-message" id="nz_citizen-error">Please select an option</div>
+              </div>
+              <div class="field">
+                <label>NZ tax resident? <span class="required">*</span></label>
+                <div class="yesno-group" data-field="nz_tax_resident">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="nz_tax_resident" name="nz_tax_resident" required>
+                <div class="error-message" id="nz_tax_resident-error">Please select an option</div>
+              </div>
+              <div class="field conditional" id="tax-country-field" data-condition="nz_tax_resident-no">
+                <label for="tax_country">Which country are you tax resident in? <span class="required">*</span></label>
+                <input type="text" id="tax_country" name="tax_country" placeholder="e.g. Australia">
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 4: Partner Details (conditional) ====== -->
+          <div class="step" data-step="4" data-section="1">
+            <div class="step-header">
+              <div class="step-overline">Section 1 of 3 · Your Details</div>
+              <h2 class="step-title">Partner Details</h2>
+              <p class="step-description">Would you like to include your partner in this consultation?</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Include your partner?</label>
+                <div class="yesno-group" data-field="include_partner">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="include_partner" name="include_partner">
+              </div>
+              <div class="conditional" id="partner-fields" data-condition="include_partner-yes">
+                <div class="field-group">
+                  <div class="field">
+                    <label for="partner_name">Partner's full name</label>
+                    <input type="text" id="partner_name" name="partner_name" placeholder="e.g. Jane Wilson">
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="partner_dob">Partner's date of birth</label>
+                      <input type="date" id="partner_dob" name="partner_dob">
+                    </div>
+                    <div class="field">
+                      <label for="partner_email">Partner's email</label>
+                      <input type="email" id="partner_email" name="partner_email" placeholder="e.g. jane@example.co.nz">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="partner_ird">Partner's IRD number <span class="optional-tag">(optional)</span></label>
+                    <input type="text" id="partner_ird" name="partner_ird" placeholder="e.g. 12-345-678">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 5: Consent ====== -->
+          <div class="step" data-step="5" data-section="1">
+            <div class="step-header">
+              <div class="step-overline">Section 1 of 3 · Your Details</div>
+              <h2 class="step-title">Consent</h2>
+              <p class="step-description">Before we continue, we need your consent to collect and use your information.</p>
+            </div>
+            <div class="field-group">
+              <div class="consent-option" data-consent="consent_collect">
+                <input type="checkbox" id="consent_collect" name="consent_collect">
+                <div class="consent-text">
+                  <strong>I consent to SONA collecting and using my information for providing advice</strong>
+                  <span class="field-helper">Your data will be treated with confidentiality in line with NZ privacy laws.</span>
+                </div>
+              </div>
+              <div class="consent-option" data-consent="consent_share">
+                <input type="checkbox" id="consent_share" name="consent_share">
+                <div class="consent-text">
+                  <strong>I consent to SONA sharing my information with providers for quotes and options</strong>
+                  <span class="field-helper">We only share your information with trusted partners to help find suitable solutions.</span>
+                </div>
+              </div>
+              <div class="alert alert-error" id="consent-error">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                We need your consent to proceed with providing financial advice.
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 6: Cash & Savings ====== -->
+          <div class="step" data-step="6" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Cash &amp; Savings</h2>
+              <p class="step-description">Now let's understand your financial position. Estimates are perfectly fine.</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label for="total_savings">Total cash and savings <span class="required">*</span></label>
+                <div class="currency-field">
+                  <span class="currency-prefix">$</span>
+                  <input type="text" id="total_savings" name="total_savings" required class="currency-input" inputmode="numeric" placeholder="e.g. 25,000">
+                </div>
+                <div class="error-message" id="total_savings-error">Please enter your total savings</div>
+              </div>
+              <div class="field">
+                <label for="main_banks">Main bank(s) <span class="required">*</span></label>
+                <input type="text" id="main_banks" name="main_banks" required placeholder="e.g. ANZ, ASB">
+                <div class="error-message" id="main_banks-error">Please enter your main bank(s)</div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 7: Term Deposits ====== -->
+          <div class="step" data-step="7" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Term Deposits</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Do you have any term deposits?</label>
+                <div class="yesno-group" data-field="has_term_deposits">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_term_deposits" name="has_term_deposits">
+              </div>
+              <div class="conditional" id="term-deposits-fields" data-condition="has_term_deposits-yes">
+                <div class="field">
+                  <label for="term_deposit_value">Total value</label>
+                  <div class="currency-field">
+                    <span class="currency-prefix">$</span>
+                    <input type="text" id="term_deposit_value" name="term_deposit_value" class="currency-input" inputmode="numeric" placeholder="e.g. 50,000">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 8: Investments ====== -->
+          <div class="step" data-step="8" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Investments</h2>
+              <p class="step-description">Outside of KiwiSaver — do you have any other investments?</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Do you have investments outside KiwiSaver?</label>
+                <div class="yesno-group" data-field="has_investments">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_investments" name="has_investments">
+              </div>
+              <div class="conditional" id="investments-fields" data-condition="has_investments-yes">
+                <div class="repeating-group" id="investments-group"></div>
+                <button type="button" class="add-item-btn" data-add="investment">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  Add investment
+                </button>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 9: Property ====== -->
+          <div class="step" data-step="9" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Property</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Do you own any property?</label>
+                <div class="yesno-group" data-field="has_property">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_property" name="has_property">
+              </div>
+              <div class="conditional" id="property-fields" data-condition="has_property-yes">
+                <div class="repeating-group" id="property-group"></div>
+                <button type="button" class="add-item-btn" data-add="property">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  Add another property
+                </button>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 10: Vehicles & Other Assets ====== -->
+          <div class="step" data-step="10" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Vehicles &amp; Other Assets</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Do you own any vehicles?</label>
+                <div class="yesno-group" data-field="has_vehicles">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_vehicles" name="has_vehicles">
+              </div>
+              <div class="conditional" id="vehicles-fields" data-condition="has_vehicles-yes">
+                <div class="field-group">
+                  <div class="field">
+                    <label for="vehicle_details">Vehicle make, model &amp; year</label>
+                    <input type="text" id="vehicle_details" name="vehicle_details" placeholder="e.g. Toyota Corolla 2019">
+                  </div>
+                  <div class="field">
+                    <label for="vehicle_value">Estimated value</label>
+                    <div class="currency-field">
+                      <span class="currency-prefix">$</span>
+                      <input type="text" id="vehicle_value" name="vehicle_value" class="currency-input" inputmode="numeric" placeholder="e.g. 15,000">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="other_assets">Other assets <span class="optional-tag">(optional)</span></label>
+                <textarea id="other_assets" name="other_assets" rows="3" placeholder="e.g. boat, artwork, business interests"></textarea>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 11: Mortgages ====== -->
+          <div class="step" data-step="11" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Mortgages &amp; Home Loans</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Do you have any mortgages?</label>
+                <div class="yesno-group" data-field="has_mortgages">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_mortgages" name="has_mortgages">
+              </div>
+              <div class="conditional" id="mortgages-fields" data-condition="has_mortgages-yes">
+                <div class="repeating-group" id="mortgages-group"></div>
+                <button type="button" class="add-item-btn" data-add="mortgage">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  Add another split
+                </button>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 12: Other Debts ====== -->
+          <div class="step" data-step="12" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Other Debts</h2>
+            </div>
+            <div class="field-group">
+              <!-- Credit Cards -->
+              <div class="field">
+                <label>Credit cards?</label>
+                <div class="yesno-group" data-field="has_credit_cards">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_credit_cards" name="has_credit_cards">
+              </div>
+              <div class="conditional" id="credit-card-fields" data-condition="has_credit_cards-yes">
+                <div class="field-group">
+                  <div class="field">
+                    <label for="cc_provider">Provider</label>
+                    <input type="text" id="cc_provider" name="cc_provider" placeholder="e.g. ANZ Visa">
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="cc_limit">Limit</label>
+                      <div class="currency-field">
+                        <span class="currency-prefix">$</span>
+                        <input type="text" id="cc_limit" name="cc_limit" class="currency-input" inputmode="numeric" placeholder="e.g. 10,000">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="cc_balance">Balance</label>
+                      <div class="currency-field">
+                        <span class="currency-prefix">$</span>
+                        <input type="text" id="cc_balance" name="cc_balance" class="currency-input" inputmode="numeric" placeholder="e.g. 2,500">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Personal Loans / BNPL -->
+              <div class="field">
+                <label>Personal loans or BNPL?</label>
+                <div class="yesno-group" data-field="has_personal_loans">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_personal_loans" name="has_personal_loans">
+              </div>
+              <div class="conditional" id="personal-loan-fields" data-condition="has_personal_loans-yes">
+                <div class="field-group">
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="pl_lender">Lender</label>
+                      <input type="text" id="pl_lender" name="pl_lender" placeholder="e.g. Harmoney">
+                    </div>
+                    <div class="field">
+                      <label for="pl_purpose">Purpose</label>
+                      <input type="text" id="pl_purpose" name="pl_purpose" placeholder="e.g. Car purchase">
+                    </div>
+                  </div>
+                  <div class="field-row-3">
+                    <div class="field">
+                      <label for="pl_balance">Balance</label>
+                      <div class="currency-field">
+                        <span class="currency-prefix">$</span>
+                        <input type="text" id="pl_balance" name="pl_balance" class="currency-input" inputmode="numeric" placeholder="e.g. 5,000">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="pl_repayment">Repayment</label>
+                      <div class="currency-field">
+                        <span class="currency-prefix">$</span>
+                        <input type="text" id="pl_repayment" name="pl_repayment" class="currency-input" inputmode="numeric" placeholder="e.g. 200">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="pl_frequency">Frequency</label>
+                      <select id="pl_frequency" name="pl_frequency">
+                        <option value="">Select</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Fortnightly">Fortnightly</option>
+                        <option value="Monthly">Monthly</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Student Loan -->
+              <div class="field">
+                <label>Student loan?</label>
+                <div class="yesno-group" data-field="has_student_loan">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_student_loan" name="has_student_loan">
+              </div>
+              <div class="conditional" id="student-loan-fields" data-condition="has_student_loan-yes">
+                <div class="field">
+                  <label for="student_loan_balance">Estimated balance</label>
+                  <div class="currency-field">
+                    <span class="currency-prefix">$</span>
+                    <input type="text" id="student_loan_balance" name="student_loan_balance" class="currency-input" inputmode="numeric" placeholder="e.g. 20,000">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Guarantees -->
+              <div class="field">
+                <label>Guarantees or contingent liabilities?</label>
+                <div class="yesno-group" data-field="has_guarantees">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_guarantees" name="has_guarantees">
+              </div>
+              <div class="conditional" id="guarantees-fields" data-condition="has_guarantees-yes">
+                <div class="field">
+                  <label for="guarantee_details">Details</label>
+                  <textarea id="guarantee_details" name="guarantee_details" rows="3" placeholder="Describe any guarantees or contingent liabilities"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 13: Income ====== -->
+          <div class="step" data-step="13" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Income</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Employment status <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="employment_status" value="PAYE employee" required> PAYE employee</label>
+                  <label class="radio-option"><input type="radio" name="employment_status" value="Contractor"> Contractor</label>
+                  <label class="radio-option"><input type="radio" name="employment_status" value="Self-employed"> Self-employed</label>
+                  <label class="radio-option"><input type="radio" name="employment_status" value="Not working"> Not working</label>
+                  <label class="radio-option"><input type="radio" name="employment_status" value="Retired"> Retired</label>
+                </div>
+                <div class="error-message" id="employment_status-error">Please select your employment status</div>
+              </div>
+              <div class="field">
+                <label for="employer_name">Employer / business name &amp; role</label>
+                <input type="text" id="employer_name" name="employer_name" placeholder="e.g. Xero — Product Manager">
+              </div>
+              <div class="field">
+                <label for="annual_income">Annual gross income <span class="required">*</span></label>
+                <div class="currency-field">
+                  <span class="currency-prefix">$</span>
+                  <input type="text" id="annual_income" name="annual_income" required class="currency-input" inputmode="numeric" placeholder="e.g. 85,000">
+                </div>
+                <div class="error-message" id="annual_income-error">Please enter your annual income</div>
+              </div>
+              <div class="field">
+                <label>Other income sources</label>
+                <div class="chip-group" data-field="other_income_sources" data-multi="true">
+                  <button type="button" class="chip" data-value="Rental income">Rental income</button>
+                  <button type="button" class="chip" data-value="Government benefits">Government benefits</button>
+                  <button type="button" class="chip" data-value="Side income">Side income</button>
+                  <button type="button" class="chip" data-value="Investment income">Investment income</button>
+                  <button type="button" class="chip" data-value="NZ Super">NZ Super</button>
+                  <button type="button" class="chip" data-value="None">None</button>
+                </div>
+                <input type="hidden" id="other_income_sources" name="other_income_sources">
+              </div>
+              <div class="conditional" id="other-income-amount-field" data-condition="other_income_sources-any">
+                <div class="field">
+                  <label for="other_income_annual">Annual amount from other sources</label>
+                  <div class="currency-field">
+                    <span class="currency-prefix">$</span>
+                    <input type="text" id="other_income_annual" name="other_income_annual" class="currency-input" inputmode="numeric" placeholder="e.g. 12,000">
+                  </div>
+                </div>
+              </div>
+              <div class="conditional" id="rental-income-field" data-condition="other_income_sources-rental">
+                <div class="field">
+                  <label for="weekly_rental_income">Weekly rental income</label>
+                  <div class="currency-field">
+                    <span class="currency-prefix">$</span>
+                    <input type="text" id="weekly_rental_income" name="weekly_rental_income" class="currency-input" inputmode="numeric" placeholder="e.g. 600">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 14: Expenses ====== -->
+          <div class="step" data-step="14" data-section="2">
+            <div class="step-header">
+              <div class="step-overline">Section 2 of 3 · Statement of Position</div>
+              <h2 class="step-title">Expenses</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label for="monthly_expenses">Monthly household living costs <span class="required">*</span></label>
+                <div class="currency-field">
+                  <span class="currency-prefix">$</span>
+                  <input type="text" id="monthly_expenses" name="monthly_expenses" required class="currency-input" inputmode="numeric" placeholder="e.g. 4,500">
+                </div>
+                <span class="field-helper">Exclude mortgage/rent. Include food, transport, utilities, insurance, childcare.</span>
+                <div class="error-message" id="monthly_expenses-error">Please enter your monthly expenses</div>
+              </div>
+              <div class="field">
+                <label>Big expenses coming up in the next 12 months?</label>
+                <div class="yesno-group" data-field="has_big_expenses">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_big_expenses" name="has_big_expenses">
+              </div>
+              <div class="conditional" id="big-expenses-fields" data-condition="has_big_expenses-yes">
+                <div class="field">
+                  <label for="big_expenses_details">Details</label>
+                  <textarea id="big_expenses_details" name="big_expenses_details" rows="3" placeholder="e.g. Wedding in October, car replacement"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 15: KiwiSaver Details ====== -->
+          <div class="step" data-step="15" data-section="3">
+            <div class="step-header">
+              <div class="step-overline">Section 3 of 3 · KiwiSaver &amp; Risk Profile</div>
+              <h2 class="step-title">KiwiSaver Details</h2>
+              <p class="step-description">Let's talk about your KiwiSaver and investment comfort.</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Do you have a KiwiSaver account? <span class="required">*</span></label>
+                <div class="yesno-group" data-field="has_kiwisaver">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="has_kiwisaver" name="has_kiwisaver" required>
+                <div class="error-message" id="has_kiwisaver-error">Please select an option</div>
+              </div>
+              <div class="conditional" id="kiwisaver-fields" data-condition="has_kiwisaver-yes">
+                <div class="field-group">
+                  <div class="field">
+                    <label for="ks_provider">Provider</label>
+                    <select id="ks_provider" name="ks_provider">
+                      <option value="">Select provider</option>
+                      <option value="ANZ">ANZ</option>
+                      <option value="ASB">ASB</option>
+                      <option value="AMP">AMP</option>
+                      <option value="BNZ">BNZ</option>
+                      <option value="Booster">Booster</option>
+                      <option value="Fisher Funds">Fisher Funds</option>
+                      <option value="Generate">Generate</option>
+                      <option value="Kernel">Kernel</option>
+                      <option value="Kiwi Wealth">Kiwi Wealth</option>
+                      <option value="Mercer">Mercer</option>
+                      <option value="Milford">Milford</option>
+                      <option value="Nikko AM">Nikko AM</option>
+                      <option value="OneAnswer">OneAnswer</option>
+                      <option value="Pathfinder">Pathfinder</option>
+                      <option value="Simplicity">Simplicity</option>
+                      <option value="SuperLife">SuperLife</option>
+                      <option value="Westpac">Westpac</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="conditional" id="ks-other-provider-field" data-condition="ks_provider-other">
+                    <div class="field">
+                      <label for="ks_provider_other">Provider name</label>
+                      <input type="text" id="ks_provider_other" name="ks_provider_other" placeholder="Enter provider name">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="ks_fund_name">Fund name <span class="optional-tag">(optional)</span></label>
+                    <input type="text" id="ks_fund_name" name="ks_fund_name" placeholder="e.g. Growth Fund, Balanced Fund">
+                    <span class="field-helper">e.g. Growth Fund, Balanced Fund</span>
+                  </div>
+                  <div class="field">
+                    <label for="ks_balance">Current balance</label>
+                    <div class="currency-field">
+                      <span class="currency-prefix">$</span>
+                      <input type="text" id="ks_balance" name="ks_balance" class="currency-input" inputmode="numeric" placeholder="e.g. 45,000">
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ks_contribution_rate">Employee contribution rate</label>
+                      <select id="ks_contribution_rate" name="ks_contribution_rate">
+                        <option value="">Select rate</option>
+                        <option value="3.5%">3.5% (default from 1 Apr 2026)</option>
+                        <option value="4%">4%</option>
+                        <option value="6%">6%</option>
+                        <option value="8%">8%</option>
+                        <option value="10%">10%</option>
+                        <option value="Not sure">Not sure</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="ks_pir_rate">PIR rate</label>
+                      <select id="ks_pir_rate" name="ks_pir_rate">
+                        <option value="">Select rate</option>
+                        <option value="10.5%">10.5%</option>
+                        <option value="17.5%">17.5%</option>
+                        <option value="28%">28%</option>
+                        <option value="Not sure">Not sure</option>
+                      </select>
+                      <span class="field-helper">Check your last tax summary or myIR</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 16: KiwiSaver Goals ====== -->
+          <div class="step" data-step="16" data-section="3">
+            <div class="step-header">
+              <div class="step-overline">Section 3 of 3 · KiwiSaver &amp; Risk Profile</div>
+              <h2 class="step-title">KiwiSaver Goals</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Main KiwiSaver goal</label>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="ks_goal" value="First home"> First home</label>
+                  <label class="radio-option"><input type="radio" name="ks_goal" value="Retirement"> Retirement</label>
+                  <label class="radio-option"><input type="radio" name="ks_goal" value="Both"> Both</label>
+                </div>
+              </div>
+              <div class="field">
+                <label>Time horizon</label>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="ks_time_horizon" value="Less than 3 years"> Less than 3 years</label>
+                  <label class="radio-option"><input type="radio" name="ks_time_horizon" value="3-5 years"> 3–5 years</label>
+                  <label class="radio-option"><input type="radio" name="ks_time_horizon" value="5-10 years"> 5–10 years</label>
+                  <label class="radio-option"><input type="radio" name="ks_time_horizon" value="10+ years"> 10+ years</label>
+                </div>
+              </div>
+              <div class="field">
+                <label>Used first-home withdrawal before?</label>
+                <div class="yesno-group" data-field="ks_first_home_used">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="ks_first_home_used" name="ks_first_home_used">
+              </div>
+              <div class="field">
+                <label for="desired_retirement_age">Desired retirement age <span class="optional-tag">(optional)</span></label>
+                <input type="number" id="desired_retirement_age" name="desired_retirement_age" min="50" max="100" placeholder="e.g. 65">
+                <span class="field-helper">Leave blank if unsure</span>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 17: Investment Experience ====== -->
+          <div class="step" data-step="17" data-section="3">
+            <div class="step-header">
+              <div class="step-overline">Section 3 of 3 · KiwiSaver &amp; Risk Profile</div>
+              <h2 class="step-title">Investment Experience</h2>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>Which types of investment experience do you have?</label>
+                <div class="chip-group" data-field="investment_experience" data-multi="true">
+                  <button type="button" class="chip" data-value="None">None</button>
+                  <button type="button" class="chip" data-value="Term deposits">Term deposits</button>
+                  <button type="button" class="chip" data-value="Managed funds">Managed funds</button>
+                  <button type="button" class="chip" data-value="ETFs">ETFs</button>
+                  <button type="button" class="chip" data-value="Shares">Shares</button>
+                  <button type="button" class="chip" data-value="Property">Property</button>
+                  <button type="button" class="chip" data-value="Crypto">Crypto</button>
+                  <button type="button" class="chip" data-value="Other">Other</button>
+                </div>
+                <input type="hidden" id="investment_experience" name="investment_experience">
+              </div>
+              <div class="field">
+                <label>Have you ever experienced a significant investment loss?</label>
+                <div class="yesno-group" data-field="significant_loss">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                </div>
+                <input type="hidden" id="significant_loss" name="significant_loss">
+              </div>
+              <div class="conditional" id="loss-response-field" data-condition="significant_loss-yes">
+                <div class="field">
+                  <label for="loss_response">How did you respond?</label>
+                  <textarea id="loss_response" name="loss_response" rows="3" placeholder="Tell us how you reacted..."></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 18: Risk Tolerance ====== -->
+          <div class="step" data-step="18" data-section="3">
+            <div class="step-header">
+              <div class="step-overline">Section 3 of 3 · KiwiSaver &amp; Risk Profile</div>
+              <h2 class="step-title">Risk Tolerance</h2>
+              <p class="step-description">These questions help us understand how you feel about investment risk.</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <label>If your KiwiSaver fell 15% in value, what would you likely do?</label>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="risk_15" value="Switch to conservative"> Switch to conservative</label>
+                  <label class="radio-option"><input type="radio" name="risk_15" value="Sell to cash"> Sell to cash</label>
+                  <label class="radio-option"><input type="radio" name="risk_15" value="Hold steady"> Hold steady</label>
+                  <label class="radio-option"><input type="radio" name="risk_15" value="Invest more"> Invest more</label>
+                  <label class="radio-option"><input type="radio" name="risk_15" value="Not sure"> Not sure</label>
+                </div>
+              </div>
+              <div class="field">
+                <label>If your KiwiSaver fell 40% in a major crash, what would you do?</label>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="risk_40" value="Switch to conservative"> Switch to conservative</label>
+                  <label class="radio-option"><input type="radio" name="risk_40" value="Sell to cash"> Sell to cash</label>
+                  <label class="radio-option"><input type="radio" name="risk_40" value="Hold steady"> Hold steady</label>
+                  <label class="radio-option"><input type="radio" name="risk_40" value="Invest more"> Invest more</label>
+                  <label class="radio-option"><input type="radio" name="risk_40" value="Not sure"> Not sure</label>
+                </div>
+              </div>
+              <div class="field">
+                <label>Could you absorb a 20% drop without changing your financial plans?</label>
+                <div class="yesno-group" data-field="absorb_20_drop" style="max-width:320px">
+                  <button type="button" class="yesno-btn" data-value="Yes">Yes</button>
+                  <button type="button" class="yesno-btn" data-value="No">No</button>
+                  <button type="button" class="yesno-btn" data-value="Not sure">Not sure</button>
+                </div>
+                <input type="hidden" id="absorb_20_drop" name="absorb_20_drop">
+              </div>
+              <div class="field">
+                <label>Comfort with market ups and downs</label>
+                <div class="slider-container">
+                  <div class="slider-labels">
+                    <span>Avoid risk</span>
+                    <span>Comfortable with risk</span>
+                  </div>
+                  <input type="range" id="risk_comfort" name="risk_comfort" min="1" max="10" value="5" step="1">
+                  <div class="slider-dots">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                  </div>
+                  <div class="slider-value" id="risk-comfort-value">5</div>
+                </div>
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <span class="key-hint"><kbd>Enter</kbd> to continue</span>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 19: Investment Priorities ====== -->
+          <div class="step" data-step="19" data-section="3">
+            <div class="step-header">
+              <div class="step-overline">Section 3 of 3 · KiwiSaver &amp; Risk Profile</div>
+              <h2 class="step-title">Investment Priorities</h2>
+              <p class="step-description">What matters most to you? Pick up to 2.</p>
+            </div>
+            <div class="field-group">
+              <div class="field">
+                <div class="chip-group" data-field="investment_priorities" data-multi="true" data-max="2">
+                  <button type="button" class="chip" data-value="Low fees">Low fees</button>
+                  <button type="button" class="chip" data-value="Long-term returns">Long-term returns</button>
+                  <button type="button" class="chip" data-value="Ethical/responsible investing">Ethical / responsible investing</button>
+                  <button type="button" class="chip" data-value="Simplicity">Simplicity</button>
+                  <button type="button" class="chip" data-value="NZ-focused investments">NZ-focused investments</button>
+                  <button type="button" class="chip" data-value="Global diversification">Global diversification</button>
+                </div>
+                <input type="hidden" id="investment_priorities" name="investment_priorities">
+              </div>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-secondary" data-prev>Back</button>
+              <div style="display:flex;align-items:center;gap:var(--space-4)">
+                <button type="button" class="btn btn-primary btn-large" id="submit-btn" data-submit>
+                  Submit &amp; Finish
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== STEP 20: End Screen ====== -->
+          <div class="step" data-step="20" data-section="4">
+            <div class="end-screen">
+              <div class="success-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <h2>Thank you, <span id="end-name">there</span>!</h2>
+              <p>We have everything we need to prepare for your consultation. You can now book your video call using the link below.</p>
+              <a href="#" class="btn btn-primary btn-large" id="book-call-btn" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Book Your Call
+              </a>
+              <div class="submission-summary" id="submission-summary">
+                <h3>Submission confirmed</h3>
+                <div class="summary-item">
+                  <span class="summary-label">Name</span>
+                  <span class="summary-value" id="summary-name">—</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Email</span>
+                  <span class="summary-value" id="summary-email">—</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Sections completed</span>
+                  <span class="summary-value">3 of 3</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Submitted at</span>
+                  <span class="summary-value" id="summary-time">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
