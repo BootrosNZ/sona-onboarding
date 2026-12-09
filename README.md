@@ -1,0 +1,41 @@
+# SONA Wealth fact find
+
+The client fact find Sam sends after the Hello pack. A static site with no build step: `index.html`, `style.css`, `form.js` (the questions) and `app.js` (rendering, logic, validation, submit). It mirrors the Tally form `jeyRJJ`.
+
+## Workflow
+
+- Make changes on the `staging` branch. Sam reviews them there.
+- Merge into `master` only when Sam approves. GitHub Pages serves `master`.
+
+## Edit questions
+
+Edit `form.js`. Each page has fields, and each field has:
+
+- `id`
+- `label`
+- `type`: text, email, tel, date, money, number, textarea, radio, checkbox, consent or note
+- optional `required`, `hint` and `placeholder`
+- an optional `show(answers)` function for conditional logic
+
+## Conditional logic
+
+- **Partner questions** (page 1, plus partner work, income and KiwiSaver): shown when the client is de facto or married and the partner is part of the plan.
+- **Their ages**: shown when the client has one or more dependants.
+- **Employer, role and salary**: shown for salaried employees, self-employed people and contractors.
+- **Business name and taxable income**: shown only for self-employed people and contractors.
+- **Monthly spending fields**: shown when the client chooses "I'll fill it in now". A running monthly total sits at the bottom.
+- **Home value and ownership**: shown when the client owns their home.
+- **Purchase questions** (price range, deposit, where, when): shown when the client ticks buying a first home or an investment property.
+- **Latch Finance lending consent**: shown and required when the client ticks a first home, an investment property or refinancing.
+
+## Submissions
+
+Set `submitEndpoint` in `index.html` to any endpoint that accepts a JSON POST (for example Formspree). Each answer is sent as a "Page: Question" key, with `_replyto` and `_subject` added.
+
+While `submitEndpoint` is empty, the form runs in preview mode. Nothing is sent, the payload is logged to the console, and the thank-you page says so.
+
+Answers are kept in the browser (localStorage) until the form is sent, so a client can close the tab and come back.
+
+## Images
+
+The images in `assets/` are copied from the Kahu site.
