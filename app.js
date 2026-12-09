@@ -867,19 +867,18 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/PLACEHOLDER';
   }
 
   // ======================== KEYBOARD NAVIGATION ========================
-  document.addEventListener('keydown', (e) => {
-    if (isSubmitting) return;
+  form.addEventListener('keydown', (e) => {
+    if (isSubmitting || e.defaultPrevented || e.isComposing || e.key !== 'Enter') return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
 
-    // Enter to advance (if not in textarea)
-    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+    // Keep native keyboard activation for buttons, links, and choice controls.
+    if (!e.target.matches('input[type="text"], input[type="email"], input[type="tel"], input[type="number"]')) return;
+
+    const step = e.target.closest('.step.active');
+    const action = step?.querySelector('[data-submit], [data-next]');
+    if (action) {
       e.preventDefault();
-      const nextBtn = document.querySelector(`.step[data-step="${currentStep}"] [data-next]`);
-      const submitBtnEl = document.querySelector(`.step[data-step="${currentStep}"] [data-submit]`);
-      if (submitBtnEl) {
-        submitBtnEl.click();
-      } else if (nextBtn) {
-        nextBtn.click();
-      }
+      action.click();
     }
   });
 
