@@ -62,17 +62,18 @@ h1 {
   color: var(--navy);
   margin: 0 0 2rem;
 }
-.letter { display: grid; grid-template-columns: 170px 1fr; gap: 2rem; align-items: start; }
+.letter { display: grid; grid-template-columns: 150px 1fr; gap: 2.25rem; align-items: start; }
 .letter figure { margin: 0; }
-.letter figure img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: var(--tint); }
-.letter figcaption { margin-top: 0.6rem; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+/* Same cut-out portrait and 46 x 56 proportion as the Hello pack */
+.letter figure img.portrait { display: block; width: 100%; height: auto; aspect-ratio: 249 / 293; object-fit: contain; object-position: bottom; }
+.letter figcaption { margin-top: 0.7rem; padding-top: 0.6rem; border-top: var(--line) solid var(--rule); font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
 .letter p { margin: 0 0 0.9rem; }
 .sign { font-style: italic; font-weight: 400; color: var(--navy); }
 @media (max-width: 560px) {
   .letter { grid-template-columns: 1fr; gap: 1.25rem; }
-  .letter figure { display: flex; align-items: center; gap: 1rem; }
-  .letter figure img { width: 84px; }
-  .letter figcaption { margin: 0; }
+  .letter figure { display: flex; align-items: flex-end; gap: 1rem; }
+  .letter figure img.portrait { width: 88px; flex: none; }
+  .letter figcaption { margin: 0 0 0.25rem; padding-top: 0; border-top: 0; }
 }
 
 /* ---------- step ---------- */
