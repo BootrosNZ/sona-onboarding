@@ -1,15 +1,17 @@
 # SONA Wealth fact find
 
-The client fact find Sam sends after the Hello pack. A static site with no build step: `index.html`, `style.css`, `form.js` (the questions) and `app.js` (rendering, logic, validation, submit). It mirrors the Tally form `jeyRJJ`.
+The client fact find Sam sends after the Hello pack. Live at **https://sona.nz/factfind**. A static site with no build step, in `public/factfind/`: `index.html`, `style.css`, `form.js` (the questions) and `app.js` (rendering, logic, validation, submit). It is served by the Cloudflare Worker `sona-factfind` (`wrangler.jsonc`), deployed by Cloudflare Workers Builds. It mirrors the Tally form `jeyRJJ`.
 
 ## Workflow
 
 - Make changes on the `staging` branch. Sam reviews them there.
-- Merge into `master` only when Sam approves. GitHub Pages serves `master`.
+- Pushes to `staging` build a preview version in Cloudflare (Workers & Pages > sona-factfind > Deployments).
+- Merge into `master` only when Sam approves. That deploys to sona.nz/factfind.
+- Local preview: `npm install`, then `npm run dev` and open http://localhost:8787/factfind/.
 
 ## Edit questions
 
-Edit `form.js`. Each page has fields, and each field has:
+Edit `public/factfind/form.js`. Each page has fields, and each field has:
 
 - `id`
 - `label`
@@ -30,7 +32,7 @@ Edit `form.js`. Each page has fields, and each field has:
 
 ## Submissions
 
-Submissions go to the Google Apps Script web app in `apps-script/Code.gs` (project "SONA fact find receiver", run as sam@sona.nz). It adds a row to the Google Sheet "SONA fact find responses" and emails sam@sona.nz, with Reply-To set to the client. Put its `/exec` URL in `submitEndpoint` in `index.html`. A hidden spam-trap field drops bot submissions.
+Submissions go to the Google Apps Script web app in `apps-script/Code.gs` (project "SONA fact find receiver", run as sam@sona.nz). It adds a row to the Google Sheet "SONA fact find responses" and emails sam@sona.nz, with Reply-To set to the client. Put its `/exec` URL in `submitEndpoint` in `public/factfind/index.html`. A hidden spam-trap field drops bot submissions.
 
 While `submitEndpoint` is empty, the form runs in preview mode. Nothing is sent, the payload is logged to the console, and the thank-you page says so.
 

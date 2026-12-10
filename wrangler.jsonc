@@ -1,0 +1,17 @@
+{
+  // SONA fact find, served at https://sona.nz/factfind
+  // Deployed by Cloudflare Workers Builds on every push to master.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sona-factfind",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "sona.nz/factfind*", "zone_name": "sona.nz" }
+  ],
+  "workers_dev": true,
+  "preview_urls": true
+}
