@@ -36,6 +36,6 @@ While `submitEndpoint` is empty, the form runs in preview mode. Nothing is sent,
 
 Answers are kept in the browser (localStorage) until the form is sent, so a client can close the tab and come back.
 
-## Images
+## Images and fonts
 
-The images in `assets/` are copied from the Kahu site.
+The images in `assets/` are copied from the Kahu site. The Poppins fonts in `assets/fonts/` are the same weights as the PDF templates, self-hosted, so the form makes no call to Google Fonts.

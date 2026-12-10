@@ -41,38 +41,49 @@
   // ---------- rendering ----------
   const root = document.getElementById("app");
 
+  const pad = (n) => String(n).padStart(2, "0");
+
   function render() {
     root.innerHTML = "";
     const page = pages[current];
-    root.append(progress(), page.intro ? intro() : "");
+    root.append(runhead(page), page.intro ? intro() : "");
 
-    const card = el("section", { class: "card", "aria-labelledby": `h-${page.id}` });
-    if (page.image) card.append(el("img", { class: "band", src: page.image.src, alt: page.image.alt, loading: "lazy" }));
-    card.append(el("p", { class: "eyebrow" }, `Step ${current + 1} of ${pages.length}`));
-    card.append(el("h2", { id: `h-${page.id}`, tabindex: "-1" }, page.title));
+    const step = el("section", { class: "step", "aria-labelledby": `h-${page.id}` });
+    step.append(el("p", { class: "num", "aria-hidden": "true" }, pad(current + 1)));
+    step.append(el("h2", { id: `h-${page.id}`, tabindex: "-1" }, page.title));
+    if (page.image) step.append(el("img", { class: "band", src: page.image.src, alt: page.image.alt, loading: "lazy" }));
 
     const grid = el("div", { class: "grid" });
     page.fields.forEach((f) => { if (visible(f)) grid.append(field(f)); });
-    card.append(grid, nav());
-    root.append(card);
+    step.append(grid, nav());
+    root.append(step);
   }
 
-  function progress() {
+  // Running head, as in the PDF templates, with the progress drawn on its rule.
+  function runhead(page) {
     const pct = Math.round(((current + 1) / pages.length) * 100);
-    return el("div", { class: "progress", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": pct,
-      "aria-label": "Progress" }, el("span", { style: `width:${pct}%` }));
+    return el("div", { class: "runhead" },
+      el("div", { class: "runhead-text" },
+        el("span", {}, page.intro ? "Fact find" : page.title),
+        el("span", {}, `${pad(current + 1)} / ${pad(pages.length)}`)),
+      el("div", { class: "track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": pct,
+        "aria-label": `Step ${current + 1} of ${pages.length}` }, el("span", { style: `width:${pct}%` })));
   }
 
   function intro() {
-    return el("header", { class: "hero" },
+    return el("header", { class: "intro" },
       el("img", { class: "cover", src: "assets/cover.webp", alt: "" }),
-      el("div", { class: "hero-body" },
-        el("img", { class: "avatar", src: "assets/sam-fulcher.jpg", alt: "Sam Fulcher", width: 96, height: 96 }),
-        el("h1", {}, FORM.title),
-        el("p", {}, "Kia ora, I'm Sam Fulcher, your financial planner at SONA Wealth."),
-        el("p", {}, "Before we meet, I'd like to understand where you are today and where you want to get to. That way our time together is spent on your plan, not paperwork."),
-        el("p", {}, "This takes 10 to 15 minutes. If you don't know a figure exactly, a best guess is fine, and everything you share stays confidential."),
-        el("p", { class: "sign" }, "Sam")));
+      el("p", { class: "brandline" }, "SONA Wealth"),
+      el("h1", {}, "Good to meet you"),
+      el("div", { class: "letter" },
+        el("figure", {},
+          el("img", { src: "assets/sam-fulcher.jpg", alt: "Sam Fulcher", width: 192, height: 192 }),
+          el("figcaption", {}, el("strong", {}, "Sam Fulcher"), el("br"), "Financial Planner and Adviser, SONA Wealth")),
+        el("div", {},
+          el("p", {}, "Kia ora,"),
+          el("p", {}, "Before we meet, I'd like to understand where you are today and where you want to get to. That way our time together is spent on your plan, not paperwork."),
+          el("p", {}, "This takes 10 to 15 minutes. If you don't know a figure exactly, a best guess is fine, and everything you share stays confidential."),
+          el("p", { class: "sign" }, "Sam"))));
   }
 
   function label(f, forId) {
@@ -179,9 +190,9 @@
   function nav() {
     const last = current === pages.length - 1;
     return el("div", { class: "nav" },
-      current > 0 ? el("button", { type: "button", class: "btn ghost", onclick: () => go(current - 1) }, "Back") : el("span"),
+      current > 0 ? el("button", { type: "button", class: "btn back", onclick: () => go(current - 1) }, el("span", { "aria-hidden": "true" }, "⟵ "), "Back") : el("span"),
       el("button", { type: "button", class: "btn primary", id: "next", onclick: last ? submit : next },
-        last ? "Send my fact find" : "Continue"));
+        last ? "Send my fact find" : "Continue", el("span", { class: "arrow", "aria-hidden": "true" }, "⟶")));
   }
 
   // ---------- validation ----------
@@ -277,7 +288,7 @@
     } catch (e) {
       console.error(e);
       btn.disabled = false;
-      btn.textContent = "Send my fact find";
+      btn.textContent = "Send my fact find ⟶";
       const msg = root.querySelector(".send-error") || el("p", { class: "send-error", role: "alert" });
       msg.innerHTML = "Sorry, that didn't send. Please try again, or email <a href=\"mailto:sam@sona.nz\">sam@sona.nz</a>.";
       btn.closest(".nav").before(msg);
@@ -289,14 +300,21 @@
     clearSaved();
     answers = {};
     root.innerHTML = "";
-    root.append(el("section", { class: "card thanks" },
-      el("img", { class: "avatar", src: "assets/sam-fulcher.jpg", alt: "", width: 96, height: 96 }),
+    root.append(el("div", { class: "runhead" },
+      el("div", { class: "runhead-text" }, el("span", {}, "Thank you"), el("span", {}, "Done")),
+      el("div", { class: "track" }, el("span", { style: "width:100%" }))));
+    root.append(el("section", { class: "step thanks" },
+      el("p", { class: "num", "aria-hidden": "true" }, "\u2713"),
       el("h2", { tabindex: "-1" }, name ? `Thank you, ${name}` : "Thank you"),
-      el("p", {}, "Your fact find is with me. I'll review it and prepare your financial plan."),
-      el("p", {}, "Next step: book your financial planning call at a time that suits you."),
-      el("a", { class: "btn primary", href: FORM.bookingUrl, target: "_blank", rel: "noopener" }, "Book my planning call"),
-      el("p", { class: "sign" }, "Sam Fulcher, SONA Wealth"),
-      preview ? el("p", { class: "preview-note" }, "Preview mode: nothing was sent. Set submitEndpoint in index.html to go live.") : null));
+      el("div", { class: "letter" },
+        el("figure", {}, el("img", { src: "assets/sam-fulcher.jpg", alt: "", width: 192, height: 192 })),
+        el("div", {},
+          el("p", {}, "Your fact find is with me. I'll review it and prepare your financial plan."),
+          el("p", {}, "Next step: book your financial planning call at a time that suits you."),
+          el("a", { class: "btn primary", href: FORM.bookingUrl, target: "_blank", rel: "noopener" },
+            "Book my planning call", el("span", { class: "arrow", "aria-hidden": "true" }, "\u27f6")),
+          el("p", { class: "sign" }, "Sam Fulcher, SONA Wealth"),
+          preview ? el("p", { class: "preview-note" }, "Preview mode: nothing was sent. Set submitEndpoint in index.html to go live.") : ""))));
     window.scrollTo({ top: 0 });
     root.querySelector("h2").focus({ preventScroll: true });
   }
