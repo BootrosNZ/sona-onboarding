@@ -261,8 +261,8 @@
       out[key] = Array.isArray(v) ? v.join(", ") : f.type === "money" ? `$${money(v)}` : v === true ? "Yes" : v;
     }));
     if (spendingNow(answers)) out["Spending: Monthly total"] = `$${money(spendTotal())}`;
-    out._replyto = answers.email;
-    out._subject = `Fact find: ${answers.first_name || ""} ${answers.last_name || ""}`.trim();
+    const trap = document.getElementById("hp-website");
+    if (trap && trap.value) out._hp = trap.value;
     return out;
   }
 
@@ -278,12 +278,16 @@
       return done(true);
     }
     try {
+      // Sent as text/plain so the browser makes a simple request (Google Apps Script
+      // doesn't answer CORS preflight checks). The body is still JSON.
       const res = await fetch(CONFIG.submitEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data),
+        redirect: "follow",
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || body.ok !== true) throw new Error(`HTTP ${res.status}`);
       done(false);
     } catch (e) {
       console.error(e);

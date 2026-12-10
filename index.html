@@ -10,11 +10,16 @@
   <link rel="stylesheet" href="style.css" />
   <script>
     // Where submissions go. Leave empty for preview mode (nothing is sent).
-    // Any endpoint that accepts a JSON POST works, e.g. https://formspree.io/f/<id>.
+    // The Google Apps Script web app in apps-script/Code.gs: adds a row to the
+    // "SONA fact find responses" sheet and emails sam@sona.nz.
     window.SONA_CONFIG = { submitEndpoint: "" };
   </script>
 </head>
 <body>
+  <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+    <label for="hp-website">Leave this empty</label>
+    <input id="hp-website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
   <main id="app" aria-live="polite">
     <noscript><p class="card">This form needs JavaScript. You can also email <a href="mailto:sam@sona.nz">sam@sona.nz</a>.</p></noscript>
   </main>
